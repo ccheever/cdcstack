@@ -17,7 +17,7 @@ Seats are listed in descending order of weighted importance (**Neon > Fable > As
 |---|---|---|
 | 1 | Neon, xhigh | `agy -p "<prompt>" --model gemini-4-neon-xhigh --effort xhigh --mode plan --sandbox` |
 | 2 | Fable, xhigh | `claude -p --model fable --effort xhigh "<prompt>"` |
-| 3 | Astra, max | `codex exec -s read-only -m gpt-6-astra -c model_reasoning_effort="max" "<prompt>"` |
+| 3 | Astra, max | `codex exec -s read-only -m gpt-6.2-astra -c model_reasoning_effort="max" "<prompt>"` |
 | 4 | Opus, xhigh | `claude -p --model opus --effort xhigh "<prompt>"` |
 | 5 | Grok, xhigh | `grok -p "<prompt>" -m grok-4.7 --effort xhigh` |
 
