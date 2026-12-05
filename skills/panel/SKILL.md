@@ -99,8 +99,9 @@ converged, the disagreement is the finding, and it goes to the user.
 - Anything a seat raises that is below the bar goes on a list for implementation, not into
   another round.
 
-For an LLP, record each review actually received the way `llp-review` does — one
-provenance-tracked artifact per seat, never fabricated, never summarized into one.
+For an LLP, record each review actually received — one provenance-tracked artifact per seat,
+never fabricated, never summarized into one — following the repository's own review-artifact
+and privacy rules where it declares them (otherwise as `llp-review` does).
 
 ## Report
 
