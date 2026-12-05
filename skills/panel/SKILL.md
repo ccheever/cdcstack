@@ -40,7 +40,7 @@ same text. No seat sees another's answer.
   course mid-program. The kind of fork where being wrong wastes the work built on top of it.
 - **Refining an RFC or LLP.** One pass before implementation starts.
 
-Not for code review — that is orchestrate's two-family review, on a diff. Not for anything
+Not for code review — that is orchestrate's blind multi-family review, on a diff. Not for anything
 you would decide above ~80% confidence on your own.
 
 **The panel replaces `llp-super-refine` in almost every case.** Super-refine iterates until

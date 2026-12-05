@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: Run a multi-lane program to completion across the machine fleet — route coding to codex, reviews to two blind model families, supervise on a 20-minute judgment tick, and report milestone/percent/ETA with a program total. Use when the user hands over a body of work and wants it driven rather than discussed.
+description: Run a multi-lane program to completion across the machine fleet — route coding across frontier models per task, reviews to blind model families, supervise on a 20-minute judgment tick, and report milestone/percent/ETA with a program total. Use when the user hands over a body of work and wants it driven rather than discussed.
 ---
 
 # orchestrate
@@ -24,12 +24,12 @@ unsafe or would waste the work if wrong.
 
 | Work | Model |
 |---|---|
-| Implementation | codex `gpt-6.2-sol` — pick high / xhigh / ultra per task |
-| Code review | **both** Neon (`gemini-4-neon-xhigh`) **and** Astra (`gpt-6.2-astra xhigh`) |
+| Implementation | Neon, Opus, Sol, Astra, or Fable — supervising agent picks the model and effort level per task |
+| Code review | **Neon** and **Astra** (and optionally **Opus** as a third seat or fallback) — supervising agent picks effort levels |
 | Hard directional decisions, RFC/LLP refinement | **the panel** — see the `panel` skill; it replaces super-refine |
 | Everything else | your call |
 
-Reviews are **mutually blind**: two families, neither shown the other's findings, both on
+Reviews are **mutually blind**: distinct families, none shown another's findings, all on
 the same revision. Agreement across families is signal; a finding only one family raises
 is a hypothesis to check, not a defect to fix.
 
