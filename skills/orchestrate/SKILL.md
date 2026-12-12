@@ -25,13 +25,12 @@ unsafe or would waste the work if wrong.
 | Work | Model |
 |---|---|
 | Implementation | Neon, Opus, Sol, Astra, or Fable — supervising agent picks the model and effort level per task |
-| Code review | **Neon** and **Astra** (and optionally **Opus** as a third seat or fallback) — supervising agent picks effort levels |
+| Code review | Exactly two reviewers, **Neon** and **Astra 6.3** (`gpt-6.3-astra`). The supervising agent picks effort levels. |
 | Hard directional decisions, RFC/LLP refinement | **the panel** — see the `panel` skill; it replaces super-refine |
 | Everything else | your call |
 
-Reviews are **mutually blind**: distinct families, none shown another's findings, all on
-the same revision. Agreement across families is signal; a finding only one family raises
-is a hypothesis to check, not a defect to fix.
+Both reviewers assess the same revision independently, without seeing each other's findings.
+Give shared findings more weight and verify any finding only one reviewer raises.
 
 Scope every reviewer prompt: **one reviewer, no spawning, no clones, no remote commands.**
 A reviewer with bypass permissions will otherwise clone the repo and start running suites

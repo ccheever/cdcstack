@@ -1,33 +1,28 @@
 ---
 name: panel
-description: Take a hard directional decision, or an RFC/LLP that needs refining, to the panel — five frontier models across four families in order of weighted importance (Neon, Fable, Astra, Opus, Grok), mutually blind, one pass (two at most), asked only about fundamental and directional issues. Use instead of llp-super-refine in almost every case. Use when the user says "take it to the panel," "ask the panel," or when a fork in direction is too consequential to decide alone.
+description: Take a hard directional decision, or an RFC/LLP that needs refining, to the panel — three models in order of weighted importance (Neon, Fable, Astra 6.3), mutually blind, one pass (two at most), asked only about fundamental and directional issues. Use instead of llp-super-refine in almost every case. Use when the user says "take it to the panel," "ask the panel," or when a fork in direction is too consequential to decide alone.
 ---
 
 # panel
 
-Five models across four families, asked the same question, blind to each other, in order of
-weighted importance: **Neon, Fable, Astra, Opus, Grok**. You go to the panel to get the
-**direction** right — not to finish the design.
+**Neon, Fable, and Astra 6.3** each answer the same question independently. Use the panel
+to settle the direction before implementation.
 
 ## Who sits on it
 
-Seats are listed in descending order of weighted importance (**Neon > Fable > Astra > Opus > Grok**):
+The table lists seats from highest to lowest weight.
 
 | Weight | Seat | Command |
 |---|---|---|
 | 1 | Neon, xhigh | `agy -p "<prompt>" --model gemini-4-neon-xhigh --effort xhigh --mode plan --sandbox` |
 | 2 | Fable, xhigh | `claude -p --model fable --effort xhigh "<prompt>"` |
-| 3 | Astra, max | `codex exec -s read-only -m gpt-6.2-astra -c model_reasoning_effort="max" "<prompt>"` |
-| 4 | Opus, xhigh | `claude -p --model opus --effort xhigh "<prompt>"` |
-| 5 | Grok, xhigh | `grok -p "<prompt>" -m grok-4.7 --effort xhigh` |
+| 3 | Astra 6.3, max | `codex exec -s read-only -m gpt-6.3-astra -c model_reasoning_effort="max" "<prompt>"` |
 
-Each seat runs the latest model in its family. `--model fable` and `--model opus` always
-resolve to the latest of each. Antigravity, Codex and Grok take an exact version, so before
-a pass check `agy models`, `codex debug models` and `grok models` (or
-[xAI's model list](https://docs.x.ai/docs/models)); if any names a newer model in the seat's
-family, use it and update the row.
+Before each pass, check `agy models` and `codex debug models` for model availability. Use
+the latest Neon model listed by Antigravity and update its command if needed. The `fable`
+alias selects the current Fable model. Use `gpt-6.3-astra` for the Astra seat.
 
-All five seats sit by default. If a seat fails to start or is out of quota, never silently
+All three seats sit by default. If a seat fails to start or is out of quota, never silently
 substitute another model: say which seat is unavailable (noting its weight on the panel)
 and ask whether to proceed short.
 
@@ -86,12 +81,11 @@ converged, the disagreement is the finding, and it goes to the user.
 
 ## Reading the results
 
-- **Agreement across families is signal.** Fable and Opus are both Anthropic; three or more
-  distinct families raising the same fundamental issue is close to a fact, and cross-family
-  agreement carries more weight than two seats from the same family.
+- **Agreement across families is signal.** Give a fundamental issue more weight when two
+  seats raise it independently, and more still when all three raise it.
 - **Weight informs how to read splits and lone flags.** Seats carry weight in panel order:
-  **Neon > Fable > Astra > Opus > Grok**. Weigh higher-ranked seats more heavily when seats
-  diverge or when deciding which concerns matter most.
+  **Neon > Fable > Astra 6.3**. Weigh higher-ranked seats more heavily when seats diverge
+  or when deciding which concerns matter most.
 - **A concern only one seat raises is a hypothesis.** Check it yourself before acting on it,
   starting with higher-weight seats.
 - **A split on direction is not a mechanical vote to count.** Bring it to the user with each
@@ -105,7 +99,7 @@ and privacy rules where it declares them (otherwise as `llp-review` does).
 
 ## Report
 
-List seats in panel order (`Neon, Fable, Astra, Opus, Grok`):
+List the participating seats in panel order.
 
 ```
 PANEL: <question or document>        <seats that sat> · pass <N>
