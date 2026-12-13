@@ -1,6 +1,6 @@
 ---
 name: panel
-description: Take a hard directional decision, or an RFC/LLP that needs refining, to the panel — three models in order of weighted importance (Neon, Fable, Astra 6.3), mutually blind, one pass (two at most), asked only about fundamental and directional issues. Use instead of llp-super-refine in almost every case. Use when the user says "take it to the panel," "ask the panel," or when a fork in direction is too consequential to decide alone.
+description: Take a hard directional decision, or an RFC/LLP that needs refining, to the panel — three models in order of weighted importance (Neon, Fable, Astra 6.3), mutually blind, one pass (two at most), asked only about fundamental and directional issues. Use when the user says "take it to the panel," "ask the panel," or when a fork in direction is too consequential to decide alone.
 ---
 
 # panel
@@ -14,13 +14,25 @@ The table lists seats from highest to lowest weight.
 
 | Weight | Seat | Command |
 |---|---|---|
-| 1 | Neon, xhigh | `agy -p "<prompt>" --model gemini-4-neon-xhigh --effort xhigh --mode plan --sandbox` |
+| 1 | Neon, xhigh | OpenRouter, `google/gemini-4-neon` — command below |
 | 2 | Fable, xhigh | `claude -p --model fable --effort xhigh "<prompt>"` |
 | 3 | Astra 6.3, max | `codex exec -s read-only -m gpt-6.3-astra -c model_reasoning_effort="max" "<prompt>"` |
 
-Before each pass, check `agy models` and `codex debug models` for model availability. Use
-the latest Neon model listed by Antigravity and update its command if needed. The `fable`
-alias selects the current Fable model. Use `gpt-6.3-astra` for the Astra seat.
+Write the prompt to a file once; every seat reads the same file. Neon goes through
+OpenRouter's API and needs `OPENROUTER_API_KEY`. It has no file access, so it is read-only
+by construction, and the prompt must carry the full text it is reviewing:
+
+```sh
+jq -Rs '{model: "google/gemini-4-neon", reasoning: {effort: "xhigh"},
+         messages: [{role: "user", content: .}]}' prompt.md \
+  | curl -s https://openrouter.ai/api/v1/chat/completions \
+      -H "Authorization: Bearer $OPENROUTER_API_KEY" -H "Content-Type: application/json" -d @- \
+  | jq -r '.choices[0].message.content // .error'
+```
+
+Before each pass, check model availability: `curl -s https://openrouter.ai/api/v1/models`
+for the newest `google/gemini-*-neon` (update the slug if needed) and `codex debug models`.
+The `fable` alias selects the current Fable model. Use `gpt-6.3-astra` for the Astra seat.
 
 All three seats sit by default. If a seat fails to start or is out of quota, never silently
 substitute another model: say which seat is unavailable (noting its weight on the panel)
@@ -35,14 +47,12 @@ same text. No seat sees another's answer.
   course mid-program. The kind of fork where being wrong wastes the work built on top of it.
 - **Refining an RFC or LLP.** One pass before implementation starts.
 
-Not for code review — that is orchestrate's blind multi-family review, on a diff. Not for anything
+Not for code review, which works on a diff, not a direction. Not for anything
 you would decide above ~80% confidence on your own.
 
-**The panel replaces `llp-super-refine` in almost every case.** Super-refine iterates until
-two families agree a document is ready, which spends rounds polishing details that are
-cheaper to settle in code. Reserve it for planning a genuinely complex system where a
-foundational error would be ruinous and impossible to see until late — and say why when
-you reach for it.
+**The panel is the only refinement loop.** There is no iterate-until-ready alternative:
+rounds spent polishing a document until models agree it is ready settle details that are
+cheaper to settle in code.
 
 ## What to ask
 
