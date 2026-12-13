@@ -14,19 +14,24 @@ The table lists seats from highest to lowest weight.
 
 | Weight | Seat | Command |
 |---|---|---|
-| 1 | Neon, xhigh | `python3 "$HOME/etc/oragy.py" xhigh -p "<prompt>" --sandbox` |
+| 1 | Neon, xhigh | OpenRouter, `google/gemini-4-neon` — command below |
 | 2 | Fable, xhigh | `claude -p --model fable --effort xhigh "<prompt>"` |
 | 3 | Astra 6.3, max | `codex exec -s read-only -m gpt-6.3-astra -c model_reasoning_effort="max" "<prompt>"` |
 
-Neon runs in Antigravity (`agy`) against OpenRouter, through `oragy.py` — the script behind
-the `oragy` alias. Call the script, not the alias: aliases do not expand in a
-non-interactive shell, and `oragyy` skips permissions, which a reviewer must not. It reads
-the key from `OPENROUTER_API_KEY` or `~/.config/openrouter/api-key`, and `xhigh` routes
-through a local proxy because agy caps custom models at `high`. No `--mode plan`: in plan
-mode agy writes a plan file instead of answering.
+Write the prompt to a file once; every seat reads the same file. Neon goes through
+OpenRouter's API and needs `OPENROUTER_API_KEY`. It has no file access, so it is read-only
+by construction, and the prompt must carry the full text it is reviewing:
 
-Before each pass, check model availability: OpenRouter's `/api/v1/models` for the newest
-`google/gemini-*-neon` (update `MODEL` in `oragy.py` if needed) and `codex debug models`.
+```sh
+jq -Rs '{model: "google/gemini-4-neon", reasoning: {effort: "xhigh"},
+         messages: [{role: "user", content: .}]}' prompt.md \
+  | curl -s https://openrouter.ai/api/v1/chat/completions \
+      -H "Authorization: Bearer $OPENROUTER_API_KEY" -H "Content-Type: application/json" -d @- \
+  | jq -r '.choices[0].message.content // .error'
+```
+
+Before each pass, check model availability: `curl -s https://openrouter.ai/api/v1/models`
+for the newest `google/gemini-*-neon` (update the slug if needed) and `codex debug models`.
 The `fable` alias selects the current Fable model. Use `gpt-6.3-astra` for the Astra seat.
 
 All three seats sit by default. If a seat fails to start or is out of quota, never silently
