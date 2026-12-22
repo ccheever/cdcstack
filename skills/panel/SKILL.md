@@ -1,11 +1,11 @@
 ---
 name: panel
-description: Take a hard directional decision, or an RFC/LLP that needs refining, to the panel — three models in order of weighted importance (Neon, Fable, Astra 6.3), mutually blind, one pass (two at most), asked only about fundamental and directional issues. Use when the user says "take it to the panel," "ask the panel," or when a fork in direction is too consequential to decide alone.
+description: Take a hard directional decision, or an RFC/LLP that needs refining, to the panel — three models in order of weighted importance (Neon, Astra 6.3, Opus 5.6), mutually blind, one pass (two at most), asked only about fundamental and directional issues. Use when the user says "take it to the panel," "ask the panel," or when a fork in direction is too consequential to decide alone.
 ---
 
 # panel
 
-**Neon, Fable, and Astra 6.3** each answer the same question independently. Use the panel
+**Neon, Astra 6.3, and Opus 5.6** each answer the same question independently. Use the panel
 to settle the direction before implementation.
 
 ## Who sits on it
@@ -15,8 +15,8 @@ The table lists seats from highest to lowest weight.
 | Weight | Seat | Command |
 |---|---|---|
 | 1 | Neon, xhigh | `python3 "$HOME/etc/oragy.py" xhigh -p "<prompt>" --sandbox` |
-| 2 | Fable, xhigh | `claude -p --model fable --effort xhigh "<prompt>"` |
-| 3 | Astra 6.3, max | `codex exec -s read-only -m gpt-6.3-astra -c model_reasoning_effort="max" "<prompt>"` |
+| 2 | Astra 6.3, max | `codex exec -s read-only -m gpt-6.3-astra -c model_reasoning_effort="max" "<prompt>"` |
+| 3 | Opus 5.6, xhigh | `claude -p --model claude-opus-5-6 --effort xhigh "<prompt>"` |
 
 Neon runs in Antigravity (`agy`) against OpenRouter, through `oragy.py` — the script behind
 the `oragy` alias. Call the script, not the alias: aliases do not expand in a
@@ -27,7 +27,7 @@ mode agy writes a plan file instead of answering.
 
 Before each pass, check model availability: OpenRouter's `/api/v1/models` for the newest
 `google/gemini-*-neon` (update `MODEL` in `oragy.py` if needed) and `codex debug models`.
-The `fable` alias selects the current Fable model. Use `gpt-6.3-astra` for the Astra seat.
+Use `gpt-6.3-astra` for the Astra seat and `claude-opus-5-6` for the Opus seat.
 
 All three seats sit by default. If a seat fails to start or is out of quota, never silently
 substitute another model: say which seat is unavailable (noting its weight on the panel)
@@ -89,7 +89,7 @@ converged, the disagreement is the finding, and it goes to the user.
 - **Agreement across families is signal.** Give a fundamental issue more weight when two
   seats raise it independently, and more still when all three raise it.
 - **Weight informs how to read splits and lone flags.** Seats carry weight in panel order:
-  **Neon > Fable > Astra 6.3**. Weigh higher-ranked seats more heavily when seats diverge
+  **Neon > Astra 6.3 > Opus 5.6**. Weigh higher-ranked seats more heavily when seats diverge
   or when deciding which concerns matter most.
 - **A concern only one seat raises is a hypothesis.** Check it yourself before acting on it,
   starting with higher-weight seats.
