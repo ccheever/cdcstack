@@ -80,5 +80,19 @@ prevent. If you need one, add it — and delete something.
 
 ## Install
 
-Not built yet. Intended shape: a `cdcstack-adopt` skill following the same pattern as
-`llp-adopt` — copy from a tagged release, leave a receipt, support verified updates.
+From a clone of this repository, with Node.js and git:
+
+```sh
+node scripts/install.mjs <repository>
+```
+
+It copies the rules, tools and skills, adds a block to `AGENTS.md`, and records the commit
+and a hash of every file in `.cdcstack/receipt.json`. Then:
+
+1. Fill in `rules/RULES.md` and `rules/NOT-DOING.md`. They are yours from here on.
+2. Install LLP, by having an agent follow [`llp-adopt`](https://github.com/ccheever/llp/blob/main/skills/llp-adopt/SKILL.md).
+3. Run `scripts/caps.mjs` and `scripts/issue.mjs check` inside one of your blocking checks.
+
+**To update,** pull this repository and run the same command. Files you have not touched
+move to the new version. If you edited or deleted one, nothing is written until you choose
+`--keep-local` or `--overwrite-local`.

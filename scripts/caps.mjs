@@ -181,7 +181,7 @@ export function runCaps(root = process.cwd()) {
   // section at a time.
   const maxSkillWords = budget(rules, 'budget:skill-words', /([\d,]+)\s*words per skill/i, 'words per skill');
   const skills = files
-    .filter((f) => /^skills\/[^/]+\/SKILL\.md$/.test(f))
+    .filter((f) => /^(?:(?:\.agents|\.claude)\/)?skills\/[^/]+\/SKILL\.md$/.test(f))
     .map((f) => {
       const abs = resolve(root, f);
       const w = existsSync(abs) ? readFileSync(abs, 'utf8').split(/\s+/).filter(Boolean).length : 0;

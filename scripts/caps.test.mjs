@@ -103,6 +103,8 @@ const cases = [
     { 'rules/RULES.md': GOOD_RULES, 'vendor/brotli/enc.c': 'x\n'.repeat(9000), 'src/ok.js': 'const a = 1;\n' }, null],
   ['an oversize skill fails',
     { 'rules/RULES.md': GOOD_RULES, 'skills/x/SKILL.md': 'word '.repeat(2000) }, 'cap:skill'],
+  ['an oversize installed skill fails',
+    { 'rules/RULES.md': GOOD_RULES, '.claude/skills/x/SKILL.md': 'word '.repeat(2000) }, 'cap:skill'],
   ['a skill within cap passes',
     { 'rules/RULES.md': GOOD_RULES, 'skills/x/SKILL.md': '# x\n\nshort enough\n' }, null],
   ['a missing skill budget fails closed',
